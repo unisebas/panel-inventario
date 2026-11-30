@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de inventario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Panel de inventario</h1>
+      <p class="muted">Demostración con datos inventados</p>
+    </div>
+    <div class="actions">
+      <div class="segmented" role="group" aria-label="Rango de tiempo">
+        <button type="button" data-days="7">7 días</button>
+        <button type="button" data-days="30" class="active">30 días</button>
+        <button type="button" data-days="90">90 días</button>
+      </div>
+      <button type="button" id="theme" class="ghost">Cambiar tema</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" aria-label="Indicadores">
+      <article class="card kpi"><span>Valor del inventario</span><strong id="k-value">–</strong><small id="k-products"></small></article>
+      <article class="card kpi"><span>Entradas</span><strong id="k-in">–</strong><small>unidades en el periodo</small></article>
+      <article class="card kpi"><span>Salidas</span><strong id="k-out">–</strong><small>unidades en el periodo</small></article>
+      <article class="card kpi"><span>Bajo mínimo</span><strong id="k-low">–</strong><small id="k-low-note"></small></article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head">
+          <h2>Movimientos por día</h2>
+          <ul class="legend">
+            <li><i class="swatch in"></i>Entradas</li>
+            <li><i class="swatch out"></i>Salidas</li>
+          </ul>
+        </div>
+        <div id="chart-daily" class="chart"></div>
+        <details><summary>Ver como tabla</summary><div class="scroll"><table id="table-daily"></table></div></details>
+      </article>
+
+      <article class="card">
+        <h2>Valor por categoría</h2>
+        <ul id="categories" class="bars"></ul>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="card">
+        <div class="card-head">
+          <h2>Productos</h2>
+          <input id="search" type="search" placeholder="Buscar por nombre o código" aria-label="Buscar producto">
+        </div>
+        <div class="scroll tall">
+          <table>
+            <thead><tr><th>Producto</th><th>Categoría</th><th class="num">Existencias</th><th class="num">Mínimo</th><th>Estado</th></tr></thead>
+            <tbody id="products"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="stack">
+        <article class="card">
+          <h2>Registrar movimiento</h2>
+          <form id="form">
+            <label>Producto<select name="product_id" required></select></label>
+            <div class="row">
+              <label>Tipo<select name="kind"><option value="in">Entrada</option><option value="out">Salida</option></select></label>
+              <label>Cantidad<input name="quantity" type="number" min="1" max="1000" value="1" required></label>
+            </div>
+            <button type="submit" class="primary">Guardar</button>
+            <p id="message" role="status"></p>
+          </form>
+        </article>
+        <article class="card">
+          <h2>Últimos movimientos</h2>
+          <ul id="recent" class="feed"></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
